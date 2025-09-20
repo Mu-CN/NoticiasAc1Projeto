@@ -1,0 +1,17 @@
+<div *ngFor="let noticia of noticias; let i = index" class="card">
+  <h2>{{ noticia.titulo }}</h2>
+  <p><strong>Autor:</strong> {{ noticia.autor }} | <strong>Data:</strong> {{ noticia.dataPublicacao }}</p>
+  <p>{{ noticia.conteudo }}</p>
+  
+  <button (click)="curtir(i)">Curtir 👍</button> <span>{{ noticia.curtidas }} curtidas</span>
+  
+  <div class="comentarios">
+    <h4>Comentários:</h4>
+    <ul>
+      <li *ngFor="let comentario of noticia.comentarios">{{ comentario }}</li>
+    </ul>
+
+    <input type="text" [(ngModel)]="aux" placeholder="Escreva um comentário">
+    <button (click)="adicionarComentario(i, aux);">Comentar</button>
+  </div>
+</div>
